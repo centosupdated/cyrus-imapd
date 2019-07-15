@@ -9,7 +9,7 @@
 
 Name: cyrus-imapd
 Version: 3.0.7
-Release: 15%{?dist}
+Release: 15%{?dist}.1
 
 %define ssl_pem_file /etc/pki/%name/%name.pem
 
@@ -42,6 +42,7 @@ Patch4: cyrus-imapd-close_backup_on_failure.patch
 Patch5: cyrus-imapd-memory_leak_on_cleanup.patch
 Patch6: cyrus-imapd-memory_leak_on_cleanup_2.patch
 Patch7: cyrus-imapd-close_backup_fd_on_error.patch
+Patch8: cyrus-imapd-cve_2019_11356.patch
 
 Source10: cyrus-imapd.logrotate
 Source11: cyrus-imapd.pam-config
@@ -54,6 +55,8 @@ Source16: README.rpm
 Source17: cyrus-imapd.service
 Source18: cyrus-imapd-init.service
 Source19: cyrus-imapd.tmpfiles.conf
+
+
 
 # Source files for running the Cassandane test suite at build time.
 Source80: https://github.com/cyrusimap/cassandane/archive/%cocas.tar.gz#/cassandane-%{scmt %cocas}.tar.gz
@@ -672,6 +675,9 @@ getent passwd cyrus >/dev/null || /usr/sbin/useradd -c "Cyrus IMAP Server" -d /v
 
 
 %changelog
+* Fri Jun  7 2019 Pavel Zhukov <pzhukov@redhat.com> - 3.0.7-15.1
+- Resolves: #1718194 - don't overrun buffer when parsing strings with sscanf()
+
 * Mon Oct  8 2018 Pavel Zhukov <pzhukov@redhat.com> - 3.0.7-15
 - Related: #1602472 - Fix rpmdiff warnings
 
