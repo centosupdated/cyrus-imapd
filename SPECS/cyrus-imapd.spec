@@ -9,7 +9,7 @@
 
 Name: cyrus-imapd
 Version: 3.0.7
-Release: 15%{?dist}.1
+Release: 16%{?dist}
 
 %define ssl_pem_file /etc/pki/%name/%name.pem
 
@@ -675,8 +675,8 @@ getent passwd cyrus >/dev/null || /usr/sbin/useradd -c "Cyrus IMAP Server" -d /v
 
 
 %changelog
-* Fri Jun  7 2019 Pavel Zhukov <pzhukov@redhat.com> - 3.0.7-15.1
-- Resolves: #1718194 - don't overrun buffer when parsing strings with sscanf()
+* Fri Jun  7 2019 Pavel Zhukov <pzhukov@redhat.com> - 3.0.7-16
+- Resolves: #1718195 - don't overrun buffer when parsing strings with sscanf()
 
 * Mon Oct  8 2018 Pavel Zhukov <pzhukov@redhat.com> - 3.0.7-15
 - Related: #1602472 - Fix rpmdiff warnings
