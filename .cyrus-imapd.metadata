@@ -1,0 +1,5 @@
+b537ecfca22df8a41f53d07d88d9547a1cb63d7d SOURCES/CHANGES.rpm
+e39754f688d98ac0040df85e8850a2e330c6235d SOURCES/README.rpm
+b3157c127c9cc404ecb2672e0eb4f18cac2a2a73 SOURCES/cassandane-00bfe01.tar.gz
+fdbc28a259af65792e23ce8da16faf323039139c SOURCES/cassandane-testdata-20170523.tar.gz
+49e3f8bbecd391513b81e3ccf49ea2df84be522f SOURCES/cyrus-imapd-3.0.7.tar.gz
