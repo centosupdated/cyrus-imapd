@@ -9,7 +9,7 @@
 
 Name: cyrus-imapd
 Version: 3.0.7
-Release: 19%{?dist}
+Release: 20%{?dist}
 
 %define ssl_pem_file_prefix /etc/pki/%name/%name
 
@@ -46,6 +46,7 @@ Patch7: cyrus-imapd-close_backup_fd_on_error.patch
 Patch8: cyrus-imapd-cve_2019_11356.patch
 Patch9: cyrus-imapd-CVE-2019-19783.patch
 Patch10: cyrus-imapd-CVE-2019-18928.patch
+Patch11: cyrus-imapd-use_system_ciphers.patch
 
 Source10: cyrus-imapd.logrotate
 Source11: cyrus-imapd.pam-config
@@ -246,7 +247,7 @@ popd
 # Drop expired certificates and generate new ones
 pushd cunit
 rm -rf *pem
-%{_bindir}/sscg --package %{name} --cert-file cert.pem --cert-key-file key.pem --ca-file cacert.pem 
+%{_bindir}/sscg --package %{name} --cert-file cert.pem --cert-key-file key.pem --ca-file cacert.pem
 popd
 
 ## Modify docs master --> cyrus-master
@@ -325,7 +326,7 @@ make -C tools/vzic
 # Modify docs master --> cyrus-master
 %{__perl} -pi -e "s@master\(8\)@cyrus-master(8)@" man/*5 man/*8 lib/imapoptions
 sed -i -e 's|\([^-]\)master|\1cyrus-master|g;s|^master|cyrus-master|g;s|Master|Cyrus-master|g;s|MASTER|CYRUS-MASTER|g' \
-        man/master.8 doc/legacy/man.html
+	man/master.8 doc/legacy/man.html
 
 %install
 make install DESTDIR=%buildroot
@@ -469,6 +470,8 @@ find %buildroot -name ".packlist" -exec rm {} \;
 
 
 %check
+## First of all check if imaptest is functional at all
+imaptest  -h 2>&1 > /dev/null || (echo "Imaptest is not functional" && exit 1)
 make %{?_smp_mflags} check || exit 1
 
 %if %{without cassandane}
@@ -677,6 +680,9 @@ getent passwd cyrus >/dev/null || /usr/sbin/useradd -c "Cyrus IMAP Server" -d /v
 
 
 %changelog
+* Fri Nov  6 2020 Pavel Zhukov <pzhukov@redhat.com> - 3.0.7-20
+- Use PROFILE=SYSTEM as default configuration for tls_ciphers
+
 * Thu Apr 23 2020 Pavel Zhukov <pzhukov@redhat.com> - 3.0.7-19
 - change ownership of pki files (#1710722)
 
