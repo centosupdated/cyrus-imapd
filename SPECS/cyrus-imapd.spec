@@ -14,7 +14,7 @@
 
 Name: cyrus-imapd
 Version: 3.4.1
-Release: 4%{?dist}
+Release: 6%{?dist}
 
 
 %define ssl_pem_file_prefix /etc/pki/%name/%name
@@ -55,6 +55,8 @@ Patch2: patch-cyrus-rename-quota
 # https://github.com/cyrusimap/cyrus-imapd/issues/2629#issuecomment-456925909
 Patch4: patch-cyrus-perl-linking
 
+Patch5: cyrus-imapd-CVE-2021-33582.patch
+Patch6: fix-broken-delivery-to-shared-mailboxes.patch
 
 Source10: cyrus-imapd.logrotate
 Source11: cyrus-imapd.pam-config
@@ -660,6 +662,14 @@ getent passwd cyrus >/dev/null || /usr/sbin/useradd -c "Cyrus IMAP Server" -d /v
 
 
 %changelog
+* Wed Nov 24 2021 Martin Osvald <mosvald@redhat.com> - 3.4.1-6
+- Sending email with /usr/lib/cyrus-imapd/deliver fails with code 75
+- Resolves: #2021532
+
+* Wed Nov 03 2021 Martin Osvald <mosvald@redhat.com> - 3.4.1-5
+- Add fix for CVE-2021-33582
+- Resolves: #1994034
+
 * Mon Aug 23 2021 Pavel Zhukov <pzhukov@redhat.com> - 3.4.1-4
 - Drop tzdist module. Clients must use OS provided timezone info
 
