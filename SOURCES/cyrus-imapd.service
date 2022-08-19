@@ -1,6 +1,6 @@
 [Unit]
 Description=Cyrus-imapd IMAP/POP3 email server
-After=local-fs.target network.target
+After=local-fs.target network-online.target
 
 Requires=cyrus-imapd-init.service
 After=cyrus-imapd-init.service

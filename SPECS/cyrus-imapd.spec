@@ -9,7 +9,7 @@
 
 Name: cyrus-imapd
 Version: 3.0.7
-Release: 23%{?dist}
+Release: 24%{?dist}
 
 %define ssl_pem_file_prefix /etc/pki/%name/%name
 
@@ -48,6 +48,10 @@ Patch9: cyrus-imapd-CVE-2019-19783.patch
 Patch10: cyrus-imapd-CVE-2019-18928.patch
 Patch11: cyrus-imapd-use_system_ciphers.patch
 Patch12: cyrus-imapd-3.0-CVE-2021-33582.patch
+# https://github.com/cyrusimap/cyrus-imapd/pull/3892
+Patch13: cyrus-squatter-assert-crash.patch
+# https://github.com/cyrusimap/cyrus-imapd/commit/562ac9d7abd3b928315c7f0672d0f1a8995ca625
+Patch14: cyrus-imapd-load-tombstones-for-cleanup.patch
 
 Source10: cyrus-imapd.logrotate
 Source11: cyrus-imapd.pam-config
@@ -685,6 +689,11 @@ getent passwd cyrus >/dev/null || /usr/sbin/useradd -c "Cyrus IMAP Server" -d /v
 
 
 %changelog
+* Mon Jun 13 2022 Martin Osvald <mosvald@redhat.com> - 3.0.7-24
+- Resolves: #1911689 - Fatal error when running "squatter -r user"
+- Resolves: #1941255 - Wait for network-online target
+- Resolves: #1918780 - "(null)" partitions in ctl_mboxlist
+
 * Wed Sep 01 2021 Tomas Korbar <tkorbar@redhat.com> - 3.0.7-23
 - Fix CVE-2021-33582
 - Also disable unstable test
